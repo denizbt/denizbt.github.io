@@ -1,13 +1,13 @@
 :root {
   --font: "Open Sans", sans-serif;
-  --font-serif: "Lora", "Roboto Mono", serif;
-  --color-bg: #fcfaf6;
-  --main-blue: #186891;
-  --light-blue: #cfe3ed;
-  --color-text: #0b0b0b;
-  --surface-color: #efe4d6;
-  --color-rule: #dccab3;
-  --color-warm-ink: #885930;
+  --font-serif: "Lora", Georgia, serif;
+  --color-bg: #fcf9f3;
+  --main-blue: #315fae;
+  --light-blue: #cde2ff;
+  --color-text: #14274a;
+  --surface-color: #e9f1ff;
+  --color-rule: #bacbe0;
+  --muted-ink: #475d7c;
   --body-text: 14.5px;
   --sidebar-text-size: calc(var(--body-text) + 1pt);
   --home-page-width: 100%;
@@ -52,10 +52,8 @@ body {
 }
 
 .page-wrapper {
-  min-height: calc(100vh - var(--page-top-offset));
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
   column-gap: var(--column-gap);
   width: min(calc(100% - 4rem), var(--site-width));
   margin: 0 auto;
@@ -63,7 +61,6 @@ body {
 
 .main-content {
   min-width: 0;
-  flex: 1;
   display: flex;
   flex-direction: column;
   padding: 4rem 0 4rem;
