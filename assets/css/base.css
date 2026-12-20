@@ -11,10 +11,10 @@
   --base-size: 14.5px;
   /* Match Open Sans's lowercase height (0.535em vs 0.486em). */
   --body-text: calc(var(--base-size) * 1.1);
+  --venue-size: 0.86031rem;
   --sidebar-text-size: calc(var(--base-size) + 1pt);
   --home-page-width: 100%;
-  --site-width: 1184px;
-  --sidebar-width: 220px;
+  --content-width: 876px;
   --column-gap: 5.5rem;
   --nav-bar-width: 1rem;
   --page-top-offset: 30px;
@@ -55,10 +55,17 @@ body {
 
 .page-wrapper {
   display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, var(--content-width));
+  justify-content: center;
   column-gap: var(--column-gap);
-  width: min(calc(100% - 4rem), var(--site-width));
+  width: calc(100% - 4rem);
   margin: 0 auto;
+}
+
+@media (min-width: 993px) {
+  .page-wrapper {
+    margin-inline-start: calc(2rem - clamp(0.75rem, 1.6vw, 1.5rem));
+  }
 }
 
 .main-content {
@@ -90,7 +97,7 @@ body {
 }
 
 .link--external {
-  text-decoration: underline;
+  color: var(--main-blue);
 }
 
 .link--research {

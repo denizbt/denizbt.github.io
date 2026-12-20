@@ -41,9 +41,9 @@
   margin: 0.4rem 0 0;
   color: var(--main-blue);
   font-family: var(--font-serif);
-  font-weight: var(--fw-bold);
-  font-style: italic;
-  font-size: 0.8rem;
+  font-weight: var(--fw-regular);
+  font-style: normal;
+  font-size: var(--venue-size);
   line-height: 1.5;
 }
 
