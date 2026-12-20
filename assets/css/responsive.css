@@ -38,7 +38,7 @@
 
   :root {
     --home-page-width: 100%;
-    --body-text: 16px;
+    --base-size: 16px;
   }
 
   .profile-info-container,

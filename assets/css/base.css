@@ -1,15 +1,17 @@
 :root {
-  --font: "Open Sans", sans-serif;
+  --font: "Source Sans Pro", sans-serif;
   --font-serif: "Lora", Georgia, serif;
   --color-bg: #fcf9f3;
   --main-blue: #315fae;
   --light-blue: #cde2ff;
-  --color-text: #14274a;
+  --color-text: #111111;
   --surface-color: #e9f1ff;
   --color-rule: #bacbe0;
-  --muted-ink: #475d7c;
-  --body-text: 14.5px;
-  --sidebar-text-size: calc(var(--body-text) + 1pt);
+  --muted-ink: #343d4b;
+  --base-size: 14.5px;
+  /* Match Open Sans's lowercase height (0.535em vs 0.486em). */
+  --body-text: calc(var(--base-size) * 1.1);
+  --sidebar-text-size: calc(var(--base-size) + 1pt);
   --home-page-width: 100%;
   --site-width: 1184px;
   --sidebar-width: 220px;
