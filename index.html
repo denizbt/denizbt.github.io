@@ -10,20 +10,20 @@ nav_section: about
       <picture>
         <source type="image/webp"
           srcset="/assets/images/web-profile-480.webp 480w, /assets/images/web-profile-720.webp 720w"
-          sizes="(max-width: 400px) 145px, (max-width: 576px) 175px, (max-width: 992px) 210px, 212px">
+          sizes="(max-width: 680px) clamp(145px, 42vw, 175px), (max-width: 992px) 175px, 212px">
         <img src="/assets/images/web-profile-480.jpg" alt="Deniz Bölöni-Turgut" class="profile-pic" width="212"
           height="260" fetchpriority="high" loading="eager" decoding="async" />
       </picture>
       <div class="social-icons">
-        <button class="link link--icon email-copy-btn"
-          onclick="navigator.clipboard.writeText('denizbt@umd.edu').then(() => { const t = this.querySelector('.copy-toast'); t.classList.add('visible'); setTimeout(() => t.classList.remove('visible'), 1500); })"
+        <button type="button" class="link link--icon email-copy-btn"
+          onclick="copyEmail(this)"
           title="Copy email address" aria-label="Copy email address">
-          <i class="fas fa-envelope"></i>
+          <i class="fas fa-envelope" aria-hidden="true"></i>
           <span class="email-tooltip">denizbt@umd.edu</span>
-          <span class="copy-toast">Copied!</span>
+          <span class="copy-toast" aria-live="polite"></span>
         </button>
-        <a href="https://linkedin.com/in/deniz-bt" class="link link--icon"><i class="fab fa-linkedin fa-m"></i></a>
-        <a href="https://github.com/denizbt" class="link link--icon"><i class="fab fa-github fa-m"></i></a>
+        <a href="https://linkedin.com/in/deniz-bt" class="link link--icon" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+        <a href="https://github.com/denizbt" class="link link--icon" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
         <a href="https://scholar.google.com/citations?user=i2lV6xQAAAAJ" class="link link--icon"
           aria-label="Deniz Bölöni-Turgut on Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
         <a href="https://x.com/denizbtbt" class="link link--icon" title="Twitter/X"
@@ -34,27 +34,27 @@ nav_section: about
     <div class="info-section">
       <h1 class="name">Deniz Bölöni-Turgut</h1>
       <p class="pronunciation">deh-niz beu-leu-nee toor-goot
-        <a href="#" class="link link--icon" onclick="document.getElementById('name-audio').play(); return false;"
+        <button type="button" class="link link--icon pronunciation-btn" onclick="document.getElementById('name-audio').play()"
           aria-label="Play pronunciation">
-          <i class="fas fa-volume-up"></i>
-        </a>
+          <i class="fas fa-volume-up" aria-hidden="true"></i>
+        </button>
         <audio id="name-audio" src="assets/files/name-audio.m4a"></audio>
       </p>
       <p class="bio">Hello! I am
         a first-year CS PhD student at the University of
-        Maryland, College Park, where I am advised by Prof. <a href="https://people.cs.umass.edu/~miyyer/"
+        Maryland, College Park, where I am advised by Prof. <a href="https://www.cs.umd.edu/~miyyer/"
           class="link link--external">Mohit Iyyer</a> and Prof. <a href="https://hal3.name/"
-          class="link link--external">Hal Daumé III</a>. I work primarily on NLP research. Recently, I've been thinking about AI ideas, text detection, and authorship attribution. My work is supported by the <a
+          class="link link--external">Hal Daumé III</a>. I work primarily on NLP research. Recently, I've been thinking about AI ideas, text detection, long-form generation, and authorship attribution. My work is supported by the <a
           href="https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program/nsf25-547/solicitation"
           class="link link--external">NSF GRFP</a>.</p>
 
       <p class="bio">I received a B.S. in Computer
-        Science from Cornell University in 2026. At Cornell, I was fortunate to work with Prof. Claire Cardie and Prof. Tanya Goyal. I
+        Science from Cornell University in 2026. At Cornell, I was fortunate to work with Prof. <a
+          href="https://www.cs.cornell.edu/home/cardie/" class="link link--external">Claire Cardie</a> and Prof. <a
+          href="https://tagoyal.github.io/" class="link link--external">Tanya Goyal</a>. I
         spent Summer 2023 at the <a href="https://www.cmu.edu/scs/s3d/reuse/" class="link link--external">REUSE</a> program
         at CMU, where I
-        worked with Prof. Claire Le Goues on neural decompilation for malware analysis.</p>
-
-      <p class="bio">In my free time, I am an avid reader, enjoy learning languages, going to museums, and consuming
+        worked with Prof. <a href="https://www.clairelegoues.com/" class="link link--external">Claire Le Goues</a> on neural decompilation for malware analysis. In my free time, I am an avid reader, enjoy learning languages, going to museums, and consuming
         caffeinated
         beverages.</p>
     </div>
@@ -109,3 +109,17 @@ nav_section: about
     </div>
   </section>
 </div>
+
+<script>
+  async function copyEmail(button) {
+    const toast = button.querySelector('.copy-toast');
+    try {
+      await copyText('denizbt@umd.edu');
+      toast.textContent = 'Copied!';
+    } catch {
+      toast.textContent = 'denizbt@umd.edu';
+    }
+    toast.classList.add('visible');
+    setTimeout(() => toast.classList.remove('visible'), 2000);
+  }
+</script>

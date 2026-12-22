@@ -2,14 +2,13 @@
   --font: "Source Sans Pro", sans-serif;
   --font-serif: "Lora", Georgia, serif;
   --color-bg: #fcf9f3;
-  --main-blue: #315fae;
-  --light-blue: #cde2ff;
+  --main-blue: #1a629d;
+  --light-blue: color-mix(in srgb, var(--main-blue) 25%, white);
   --color-text: #111111;
-  --surface-color: #e9f1ff;
-  --color-rule: #bacbe0;
+  --surface-color: color-mix(in srgb, var(--main-blue) 10%, white);
+  --color-rule: color-mix(in srgb, var(--main-blue) 30%, white);
   --muted-ink: #343d4b;
   --base-size: 14.5px;
-  /* Match Open Sans's lowercase height (0.535em vs 0.486em). */
   --body-text: calc(var(--base-size) * 1.1);
   --venue-size: 0.86031rem;
   --sidebar-text-size: calc(var(--base-size) + 1pt);
@@ -56,6 +55,9 @@ body {
 .page-wrapper {
   display: grid;
   grid-template-columns: max-content minmax(0, var(--content-width));
+  grid-template-rows: minmax(auto, 1fr) auto;
+  min-height: calc(100vh - var(--page-top-offset));
+  min-height: calc(100dvh - var(--page-top-offset));
   justify-content: center;
   column-gap: var(--column-gap);
   width: calc(100% - 4rem);
@@ -83,7 +85,7 @@ body {
 .home-content {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .link {

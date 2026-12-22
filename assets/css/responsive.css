@@ -38,7 +38,11 @@
 
   :root {
     --home-page-width: 100%;
-    --base-size: 16px;
+    --base-size: 15px;
+    --page-top-offset: 0px;
+    --mobile-header-height: 4.5rem;
+    --mobile-title-size: clamp(1.8rem, 8vw, 2.25rem);
+    --nav-bar-width: calc(var(--mobile-header-height) + 0.75rem);
   }
 
   .profile-info-container,
@@ -55,7 +59,8 @@
     align-items: center;
     text-align: left;
     justify-content: space-between;
-    padding: 0.75rem 1.25rem;
+    min-height: var(--mobile-header-height);
+    padding: 0.6rem clamp(1rem, 4vw, 2rem);
     border-right: none;
     border-bottom: 1px solid var(--color-rule);
     gap: 0;
@@ -82,6 +87,8 @@
     color: var(--main-blue);
     font-size: 1.25rem;
     cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.25rem 0.4rem;
     line-height: 1;
   }
@@ -99,10 +106,10 @@
     background: var(--color-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    padding: 0.5rem 1.25rem 0.75rem;
+    padding: 0.5rem clamp(1rem, 4vw, 2rem) 0.75rem;
     gap: 0;
     z-index: 999;
-    box-shadow: 0 12px 24px rgba(31, 82, 117, 0.1);
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--main-blue) 10%, transparent);
   }
 
   .sidebar-nav.open {
@@ -110,7 +117,11 @@
   }
 
   .sidebar-link {
-    padding: 0.35rem 0.5rem;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.35rem 0;
     width: fit-content;
   }
 
@@ -119,9 +130,12 @@
   }
 
   .main-content {
+    flex: 1 0 auto;
     margin-left: 0;
     width: 100%;
-    padding-top: 6rem;
+    padding-top: calc(var(--mobile-header-height) + 1.5rem);
+    padding-bottom: 2.5rem;
+    gap: 1.25rem;
   }
 
   .site-footer {
@@ -129,7 +143,10 @@
     width: 100%;
   }
 
-  /* Restructured profile section for mobile */
+  .home-content {
+    gap: 1.75rem;
+  }
+
   .profile-info-container {
     display: block;
     text-align: center;
@@ -137,9 +154,10 @@
   }
 
   .profile-section {
-    margin: 0 auto 30px;
+    margin: 0 auto 1.25rem;
     width: 100%;
     max-width: 220px;
+    gap: 0.85rem;
     padding-top: 0;
   }
 
@@ -149,106 +167,94 @@
   }
 
   .profile-pic {
-    width: 210px;
-    height: 260px;
+    width: clamp(145px, 42vw, 175px);
+    height: auto;
+    aspect-ratio: 212 / 260;
   }
 
-  .name {
-    font-size: 32px;
-    margin-bottom: 2px;
+  .name,
+  .page-title {
+    font-size: var(--mobile-title-size);
+    margin-bottom: 0;
   }
 
   .pronunciation {
-    font-size: 18px;
+    font-size: 1rem;
   }
 
   .bio {
-    margin-top: 20px;
+    margin-top: 0.75rem;
     text-align: left;
   }
 
-  .section-container h2 {
-    font-size: 1.75rem;
+  .bio,
+  .update-text,
+  .research-authors,
+  .book-review,
+  .fun-fact,
+  .experience-description {
+    line-height: 1.5;
+  }
+
+  .social-icons {
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .updates-section .section-header {
+    font-size: 1.5rem;
+  }
+
+  .update-row {
+    padding: 0.55rem 0;
+  }
+
+  .research-hero,
+  .miscellany-hero {
+    align-items: flex-start;
+  }
+
+  .research-hero::after,
+  .miscellany-hero::after {
+    align-self: center;
+  }
+
+  .section-panel {
+    padding-top: 0;
+    padding-bottom: 1rem;
+  }
+
+  .research-panel,
+  .miscellany-panel {
+    --section-body-size: var(--body-text);
+  }
+
+  .research-panel,
+  .miscellany-panel,
+  .cv-panel {
+    margin-top: 0;
   }
 
   .experience-header {
     flex-direction: column;
-    gap: 5px;
+    gap: 0.15rem;
   }
-
 }
 
-/* Mobile Phones */
-@media screen and (max-width: 576px) {
-  .sidebar-link {
-    padding: 0.25rem 0.4rem;
+/* Keep the portrait beside the biography on wider tablets. */
+@media screen and (min-width: 681px) and (max-width: 992px) {
+  .profile-info-container {
+    display: flex;
+    gap: 1.5rem;
   }
 
-  .profile-info-container {
-    min-height: auto;
-    padding-bottom: 0;
+  .profile-section {
+    width: auto;
+    max-width: none;
+    margin: 0;
   }
 
   .profile-pic {
     width: 175px;
-    height: 220px;
   }
-
-  .name {
-    font-size: 28px;
-    margin-bottom: 2px;
-  }
-
-  .pronunciation {
-    font-size: 16px;
-  }
-
-  .section-container h2 {
-    font-size: 1.5rem;
-  }
-
-  .section-container {
-    padding-top: 1.5rem;
-  }
-
-  .page-title {
-    font-size: 2.25rem;
-  }
-
-  .section-panel {
-    padding-top: 1.8rem;
-    padding-bottom: 2rem;
-  }
-
-  .section-panel.miscellany-panel,
-  .section-panel.research-panel {
-    padding-top: 0;
-  }
-
-  .social-icons {
-    gap: 15px;
-    justify-content: center;
-  }
-
-}
-
-/* Very Small Phones */
-@media screen and (max-width: 400px) {
-  .sidebar-link {
-    padding: 0.2rem 0.35rem;
-  }
-
-  .profile-pic {
-    width: 145px;
-    height: 185px;
-  }
-
-  .name {
-    font-size: 24px;
-  }
-
-  .pronunciation {
-    font-size: 15px;
-  }
-
 }

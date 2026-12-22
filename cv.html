@@ -6,13 +6,7 @@ permalink: /cv/
 ---
 
 <div class="page-hero">
-  <h2 class="page-title">Curriculum Vitae<svg class="cv-compass" aria-hidden="true" viewBox="0 0 32 32"
-      fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-      <circle cx="16" cy="16" r="14"/>
-      <path d="M16 2v3m0 22v3M2 16h3m22 0h3"/>
-      <path d="M9 23l4-10 10-4-4 10z"/>
-      <path d="M13 13l10-4-4 10z" fill="#ffbd66"/>
-    </svg></h2>
+  <h1 class="page-title">Curriculum Vitae</h1>
 </div>
 
 <section class="section-container section-panel cv-panel">
@@ -46,28 +40,56 @@ permalink: /cv/
 
     let pdfDoc = null;
     let lastWidth = 0;
+    let renderVersion = 0;
 
     async function renderAll() {
-      const width = viewer.clientWidth;
-      if (!pdfDoc || width === lastWidth) return;
+      const style = getComputedStyle(viewer);
+      const width = Math.floor(
+        viewer.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      );
+      if (!pdfDoc || width <= 0 || width === lastWidth) return;
       lastWidth = width;
+      const version = ++renderVersion;
       const dpr = window.devicePixelRatio || 1;
       const pages = [];
 
       for (let n = 1; n <= pdfDoc.numPages; n++) {
         const page = await pdfDoc.getPage(n);
         const base = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: (width / base.width) * dpr });
+        const cssScale = width / base.width;
+        const displayViewport = page.getViewport({ scale: cssScale });
+        const renderViewport = page.getViewport({ scale: cssScale * dpr });
+
+        const pageWrap = document.createElement('div');
+        pageWrap.className = 'cv-page';
+        pageWrap.style.width = Math.floor(displayViewport.width) + 'px';
+        pageWrap.style.height = Math.floor(displayViewport.height) + 'px';
+        pageWrap.style.setProperty('--scale-factor', displayViewport.scale);
+        pageWrap.setAttribute('aria-label', 'CV page ' + n + ' of ' + pdfDoc.numPages);
 
         const canvas = document.createElement('canvas');
-        canvas.className = 'cv-page';
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-        canvas.setAttribute('aria-label', 'CV page ' + n + ' of ' + pdfDoc.numPages);
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-        pages.push(canvas);
+        canvas.className = 'cv-canvas';
+        canvas.width = Math.floor(renderViewport.width);
+        canvas.height = Math.floor(renderViewport.height);
+        pageWrap.appendChild(canvas);
+
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: renderViewport }).promise;
+
+        const textLayer = document.createElement('div');
+        textLayer.className = 'textLayer';
+        pageWrap.appendChild(textLayer);
+
+        const textContent = await page.getTextContent();
+        await pdfjsLib.renderTextLayer({
+          textContentSource: textContent,
+          container: textLayer,
+          viewport: displayViewport,
+          textDivs: []
+        }).promise;
+
+        pages.push(pageWrap);
       }
-      viewer.replaceChildren(...pages);
+      if (version === renderVersion) viewer.replaceChildren(...pages);
     }
 
     pdfjsLib.getDocument(url).promise.then(function (doc) {
